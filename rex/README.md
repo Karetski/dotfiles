@@ -4,7 +4,7 @@ Configures the Rex terminal. The app itself (Rex Beta) is installed manually —
 
 ## Configuration
 
-**`~/.config/rex/init.lua`** — key bindings (`rex.bind` / `rex.unbind`). Empty on purpose: Rex runs on its default keymap.
+**`~/.config/rex/init.lua`** — key bindings (`rex.bind` / `rex.unbind`). `Ctrl`+`Cmd`+arrow resizes the focused pane, matching iTerm2's default pane-resize shortcut.
 
 **Settings window** — stored in the `com.superlogical.rex` plist and applied with `defaults write`, each checked for idempotency. Quit Rex before applying: a running app rewrites its preferences on quit.
 
