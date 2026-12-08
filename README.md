@@ -80,7 +80,7 @@ Grouped in the order `install.sh` applies them.
 | [`git`](git/README.md) | `.gitconfig` and global gitignore |
 | [`lazygit`](lazygit/README.md) | Theme + Quick Look custom commands |
 | `jq` | JSON processor (used by `claude` hooks and status line) |
-| `ripgrep` | Used by Neovim's snacks picker grep and Emacs project search |
+| `ripgrep` | Used by Neovim's snacks picker grep |
 | `fd` | Used by Neovim's snacks picker files |
 
 ### dev tools
@@ -112,7 +112,6 @@ Grouped in the order `install.sh` applies them.
 | Role | What it does |
 |------|--------------|
 | [`neovim`](neovim/README.md) | `init.lua` — plugins, LSP, keybindings |
-| [`emacs`](emacs/README.md) | Terminal Emacs `init.el` — non-modal, VS Code-style keys, LSP |
 | [`vscode`](vscode/README.md) | VS Code cask + user `settings.json` |
 
 ## How it works
