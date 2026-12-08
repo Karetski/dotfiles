@@ -75,6 +75,7 @@ Grouped in the order `install.sh` applies them.
 
 | Role | What it does |
 |------|--------------|
+| `bat` | `cat` replacement with syntax highlighting |
 | `fzf` | Fuzzy finder (sourced by `zsh`, used by `nvf` alias and Neovim) |
 | [`git`](git/README.md) | `.gitconfig` and global gitignore |
 | [`lazygit`](lazygit/README.md) | Theme + Quick Look custom commands |

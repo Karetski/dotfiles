@@ -21,10 +21,13 @@ Sources `zsh-autocomplete` from its Homebrew location for real-time completion, 
 | `ll` | `lssplit` | Lists directory contents split into Directories, Files, and Symlinks sections with Nerd Font icons, type-based colors, human-readable sizes, and a layout that adapts to terminal width. Set `LSSPLIT_ICONS=0` to disable glyphs |
 | `nv` | `nvim` | Shortcut for Neovim |
 | `nvim-normal` / `nvn` | `NVIM_NORMAL_EDITOR=1 nvim` | Launch Neovim with the `NVIM_NORMAL_EDITOR` flag set, for per-project config to detect |
-| `nvf` | `nvim $(fzf)` | Open a file in Neovim via fzf |
+| `nvf` | function using `fzf` | Choose a file with fzf and open it in Neovim |
 | `lg` | `lazygit` | Shortcut for lazygit |
+| `cat` | `bat --paging=never` | Show files with syntax highlighting without opening a pager |
 | `caff` | `caffeinate` | Prevent system sleep |
 | `caffd` | `caffeinate -d` | Prevent display sleep only |
+
+fzf searches hidden files with `fd` while excluding `.git`, uses a bordered reverse layout, and previews `Ctrl-T` selections with `bat`.
 
 ## Key bindings
 

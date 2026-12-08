@@ -22,6 +22,7 @@ ROLES=(
   zsh-autocomplete
 
   # cli tools
+  bat
   fzf
   git
   lazygit
@@ -77,7 +78,7 @@ _role_group() {
   case "$1" in
     xcode-select|homebrew)                                   echo "preflight"  ;;
     zsh|zsh-autocomplete)                                    echo "shell"      ;;
-    fzf|git|lazygit|jq|ripgrep|fd)                           echo "cli tools"  ;;
+    bat|fzf|git|lazygit|jq|ripgrep|fd)                       echo "cli tools"  ;;
     claude|docker-desktop)                                   echo "dev tools"  ;;
     ghostty|rex|macos)                                       echo "system"     ;;
     nvm|bun|uv|rustup)                                       echo "toolchains" ;;

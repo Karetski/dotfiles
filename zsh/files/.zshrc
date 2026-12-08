@@ -16,6 +16,9 @@ export VISUAL="$EDITOR"
 source /opt/homebrew/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 
 # fzf
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 {}'"
 source <(fzf --zsh)
 
 # nvm
@@ -365,7 +368,17 @@ alias lg='lazygit'
 
 # FZF
 
-alias nvf='nvim $(fzf)'
+nvf() {
+    local file
+    file=$(fzf) || return
+    [[ -n $file ]] || return
+    nvim -- "$file"
+}
+
+
+# BAT
+
+alias cat='bat --paging=never'
 
 
 # CAFFEINATE
