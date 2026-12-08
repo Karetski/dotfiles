@@ -1,0 +1,9 @@
+# Files generated at runtime by Emacs and its packages — never prompt for removal.
+custom.el
+recentf
+history
+places
+projects
+bookmarks
+network-security.data
+tramp

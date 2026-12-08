@@ -46,6 +46,7 @@ ROLES=(
 
   # editor
   neovim
+  emacs
   vscode
 )
 # TAG limits the run to a single role (e.g. TAG=git)
@@ -80,7 +81,7 @@ _role_group() {
     claude|docker-desktop)                                   echo "dev tools"  ;;
     ghostty|rex|macos)                                       echo "system"     ;;
     nvm|bun|uv|rustup)                                       echo "toolchains" ;;
-    neovim|vscode)                                           echo "editor"     ;;
+    neovim|emacs|vscode)                                     echo "editor"     ;;
     *)                                                       echo ""           ;;
   esac
 }
