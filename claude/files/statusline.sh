@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Claude Code status line script.
 # The Claude Code harness pipes a JSON payload to stdin on each render tick;
-# this script parses it and prints a single pipe-separated status string.
+# this script parses it and prints status segments separated by middle dots.
 
 input=$(cat)
 
@@ -12,9 +12,15 @@ current_dir="${current_dir_full/#$HOME/\~}"
 current_dir=$(echo "$current_dir" | awk -F/ '{print $(NF-1)"/"$NF}')
 
 # ── Model ────────────────────────────────────────────────────────────────────
-# Strip "Claude " prefix and any trailing date stamp (8+ digits)
+# Strip "Claude " prefix and any trailing date stamp (6+ digits)
 # so "Claude Opus 4.7 20250101" collapses to "Opus 4.7".
-model=$(echo "$input" | jq -r '.model.display_name // empty' | sed 's/^Claude //; s/ [0-9]\{6,\}$//')
+model=$(printf '%s\n' "$input" | jq -r '
+  [
+    (.model.display_name | strings | sub("^Claude "; "") | sub(" [0-9]{6,}$"; "")),
+    .effort.level
+  ]
+  | map(strings | select(length > 0))
+  | join(" ")')
 
 # ── Context window usage ─────────────────────────────────────────────────────
 # Use the full model window. Claude's percentage can track auto-compaction.
@@ -116,16 +122,14 @@ if [ -f "$plugins_file" ] && [ -n "$current_dir_full" ]; then
 fi
 
 # ── Assemble segments ────────────────────────────────────────────────────────
-# Join non-empty segments with " │ " separators
-sep=" │ "
+sep=" · "
 parts=()
 [ -n "$current_dir" ] && parts+=("$current_dir")
 [ -n "$model" ] && parts+=("$model")
 [ -n "$ctx_str" ] && parts+=("$ctx_str")
-if [ -n "$five_pct" ] && [ -n "$five_reset_str" ]; then
-  parts+=("5h:$(printf '%.0f' "$five_pct")% | ${five_reset_str}")
-elif [ -n "$five_pct" ]; then
+if [ -n "$five_pct" ]; then
   parts+=("5h:$(printf '%.0f' "$five_pct")%")
+  [ -n "$five_reset_str" ] && parts+=("$five_reset_str")
 fi
 
 result=""

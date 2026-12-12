@@ -39,16 +39,16 @@ Installs the following plugins from `claude-plugins-official` at user scope:
 
 ## Status line
 
-`~/.claude/statusline.sh` is the status line script for the Claude Code terminal UI. It receives JSON on stdin from the harness and outputs a pipe-separated status string, optionally followed by a second line listing enabled plugins.
+`~/.claude/statusline.sh` is the status line script for the Claude Code terminal UI. It receives JSON on stdin from the harness and outputs a status string, optionally followed by a second line listing enabled plugins.
 
 | Segment | Source | Example |
 |---------|--------|---------|
 | Directory | `workspace.current_dir` (parent/basename) | `Developer/dotfiles` |
-| Model | `model.display_name` (stripped of `Claude ` prefix and version/date suffix) | `Opus` |
+| Model | `model.display_name` (shortened) and session `effort.level` when available | `Opus 5.5 high` |
 | Context | `context_window.used_percentage` | `ctx:8%` |
-| Rate limit | `rate_limits.five_hour` + countdown | `5h:44% \| 3h27m` |
+| Rate limit | `rate_limits.five_hour` + countdown | `5h:44% · 3h27m` |
 | Plugins (2nd line) | `~/.claude/plugins/installed_plugins.json` + merged `enabledPlugins` | `code-simplifier` |
 
-Segments are joined with ` │ ` (U+2502 box-drawing vertical), e.g. `Developer/dotfiles │ Opus │ ctx:8% │ 5h:44% | 3h27m`.
+Segments are joined with ` · `, e.g. `Developer/dotfiles · Opus 5.5 high · ctx:8% · 5h:44% · 3h27m`.
 
 The plugins line is only emitted when installed plugins apply to the current `cwd` (user-scoped plugins always; project-scoped plugins only when `cwd` is under their `projectPath`). Only enabled plugins are listed, with effective state resolved in the order `.claude/settings.local.json` → `.claude/settings.json` → `~/.claude/settings.json`, matching Claude Code's own rule that a plugin counts as enabled only when `enabledPlugins[id]` is literal `true` (or a non-empty array of skill names) — everything else, including an absent key, is treated as disabled.

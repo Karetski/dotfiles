@@ -40,7 +40,7 @@ def render:
       (.account | five_hour_label)
     ]
   | map(gsub("[\u0000-\u001f\u007f-\u009f]"; "") | select(length > 0))
-  | join(" │ ")
+  | join(" · ")
   | if . == "" then null else . end;
 
 def respond:

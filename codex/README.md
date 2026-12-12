@@ -6,7 +6,7 @@ Manages user-level settings for an existing Codex CLI installation. Apply with `
 
 - `gpt-6.2-sol` with high reasoning effort and low verbosity.
 - Workspace sandbox with on-request approvals routed through Auto-review.
-- Inline terminal UI with a compact footer, for example `Developer/dotfiles │ GPT-6.2-Sol high │ ctx:14k/475k (3%) │ 5h:91% left`. The context percentage uses the full window shown.
+- Inline terminal UI with a compact footer, for example `Developer/dotfiles · GPT-6.2-Sol high · ctx:14k/475k (3%) · 5h:91% left`. The context percentage uses the full window shown.
 - Global `AGENTS.md` with the no-attribution and no-worktree rules and guidance on when to ask for a decision.
 
 The installer updates the managed keys in `config.toml` and adds its entries to `hooks.json`. Existing project trust, hook approvals, and the Rex session hook are preserved. Settings changes retain a private `.bak` copy.
