@@ -1,0 +1,13 @@
+{
+  "model": "gpt-6.2-sol",
+  "model_reasoning_effort": "high",
+  "model_verbosity": "low",
+  "approval_policy": "on-request",
+  "approvals_reviewer": "auto_review",
+  "sandbox_mode": "workspace-write",
+  "features.tui_extensions_statusline": true,
+  "mcp_servers.dotfiles_statusline.command": "jq",
+  "tui.alternate_screen": "never",
+  "tui.status_line": ["current-dir", "model-with-reasoning", "context-used", "context-window-size", "five-hour-limit"],
+  "tui.status_line_provider": {"server": "dotfiles_statusline", "tool": "statusline"}
+}

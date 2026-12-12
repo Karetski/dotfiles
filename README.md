@@ -88,6 +88,7 @@ Grouped in the order `install.sh` applies them.
 | Role | What it does |
 |------|--------------|
 | [`claude`](claude/README.md) | Claude Code settings, hooks, plugins, status line *(optional)* |
+| [`codex`](codex/README.md) | Codex CLI settings, terminal footer, hooks, and skills |
 | `docker-desktop` | Docker Desktop cask *(optional)* |
 
 ### system

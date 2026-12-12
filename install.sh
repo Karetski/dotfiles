@@ -32,6 +32,7 @@ ROLES=(
 
   # dev tools
   claude
+  codex
   docker-desktop
 
   # system
@@ -66,6 +67,7 @@ _role_is_configured() {
   case "$1" in
     bun)            command -v bun > /dev/null 2>&1 ;;
     claude)         command -v claude > /dev/null 2>&1 || [ -f "$HOME/.claude/settings.json" ] ;;
+    codex)          command -v codex > /dev/null 2>&1 || [ -f "$HOME/.codex/config.toml" ] ;;
     docker-desktop) [ -d "/Applications/Docker.app" ] ;;
     *)              return 1 ;;
   esac
@@ -78,7 +80,7 @@ _role_group() {
     xcode-select|homebrew)                                   echo "preflight"  ;;
     zsh|zsh-autocomplete)                                    echo "shell"      ;;
     bat|fzf|git|lazygit|jq|ripgrep|fd)                       echo "cli tools"  ;;
-    claude|docker-desktop)                                   echo "dev tools"  ;;
+    claude|codex|docker-desktop)                             echo "dev tools"  ;;
     ghostty|rex|macos)                                       echo "system"     ;;
     nvm|bun|uv|rustup)                                       echo "toolchains" ;;
     neovim|vscode)                                           echo "editor"     ;;
