@@ -10,6 +10,8 @@ export VISUAL="$EDITOR"
 # --------------------------------------------------------
 
 # zsh-autocomplete
+# Leave room for the prompt and completion headings in short panes.
+zstyle -e ':autocomplete:list-choices:*' list-lines 'reply=( $(( max(1, min(16, LINES - BUFFERLINES - 3)) )) )'
 # Rebuild the completion dump after zsh-autocomplete upgrades; the plugin's own
 # staleness check compares file mtimes, which Homebrew preserves from the tarball.
 [[ /opt/homebrew/Cellar/zsh-autocomplete -nt ~/.cache/zsh/compdump ]] && rm -f ~/.cache/zsh/compdump
