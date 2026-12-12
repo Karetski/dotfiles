@@ -9,6 +9,7 @@
     "enabled": true
   },
   "model": "opus",
+  "autoCompactWindow": 1000000,
   "hooks": {
     "PreToolUse": [
       {
