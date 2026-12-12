@@ -17,8 +17,35 @@ current_dir=$(echo "$current_dir" | awk -F/ '{print $(NF-1)"/"$NF}')
 model=$(echo "$input" | jq -r '.model.display_name // empty' | sed 's/^Claude //; s/ [0-9]\{6,\}$//')
 
 # ── Context window usage ─────────────────────────────────────────────────────
-used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
-used_pct_int=$(printf '%.0f' "${used_pct:-0}")
+# Use the full model window. Claude's percentage can track auto-compaction.
+IFS='|' read -r ctx_size ctx_used < <(printf '%s\n' "$input" | jq -r '
+  .context_window
+  | [
+      ((.context_window_size | numbers | select(. > 0)) // ""),
+      ((.current_usage | objects
+        | [.input_tokens, .cache_creation_input_tokens, .cache_read_input_tokens]
+        | map(numbers) | add | select(. > 0)) // "")
+    ]
+  | join("|")')
+
+# Compact token count: 84321 -> "84k", 1000000 -> "1M", 1500000 -> "1.5M"
+fmt_tokens() {
+  awk -v n="$1" 'BEGIN {
+    if (n >= 1000000) { s = sprintf("%.1f", n / 1000000); sub(/\.0$/, "", s); print s "M" }
+    else if (n >= 1000) printf "%dk\n", n / 1000
+    else printf "%d\n", n
+  }'
+}
+
+ctx_str=""
+if [ -n "$ctx_used" ] && [ -n "$ctx_size" ]; then
+  ctx_pct=$(( (ctx_used * 100 + ctx_size / 2) / ctx_size ))
+  ctx_str="ctx:$(fmt_tokens "$ctx_used")/$(fmt_tokens "$ctx_size") (${ctx_pct}%)"
+elif [ -n "$ctx_size" ]; then
+  ctx_str="ctx:$(fmt_tokens "$ctx_size") window"
+elif [ -n "$ctx_used" ]; then
+  ctx_str="ctx:$(fmt_tokens "$ctx_used") used"
+fi
 
 # ── 5-hour rate limit ────────────────────────────────────────────────────────
 five_pct=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
@@ -94,7 +121,7 @@ sep=" │ "
 parts=()
 [ -n "$current_dir" ] && parts+=("$current_dir")
 [ -n "$model" ] && parts+=("$model")
-[ -n "$used_pct" ] && parts+=("ctx:${used_pct_int}%")
+[ -n "$ctx_str" ] && parts+=("$ctx_str")
 if [ -n "$five_pct" ] && [ -n "$five_reset_str" ]; then
   parts+=("5h:$(printf '%.0f' "$five_pct")% | ${five_reset_str}")
 elif [ -n "$five_pct" ]; then
