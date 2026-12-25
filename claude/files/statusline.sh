@@ -7,9 +7,11 @@ input=$(cat)
 
 # ── Directory ────────────────────────────────────────────────────────────────
 # Show only the last two path components (e.g. "dotfiles/neovim")
-current_dir_full=$(echo "$input" | jq -r '.workspace.current_dir // empty')
-current_dir="${current_dir_full/#$HOME/\~}"
-current_dir=$(echo "$current_dir" | awk -F/ '{print $(NF-1)"/"$NF}')
+current_dir_full=$(printf '%s\n' "$input" | jq -r '.workspace.current_dir // ""')
+current_dir=$(printf '%s\n' "$current_dir_full" | jq -Rrs '
+  rtrimstr("\n")
+  | if . == "/" then . else split("/") | map(select(length > 0)) | .[-2:] | join("/") end
+  | gsub("[\u0000-\u001f\u007f-\u009f]"; "")')
 
 # ── Model ────────────────────────────────────────────────────────────────────
 # Strip "Claude " prefix and any trailing date stamp (6+ digits)
@@ -20,7 +22,8 @@ model=$(printf '%s\n' "$input" | jq -r '
     .effort.level
   ]
   | map(strings | select(length > 0))
-  | join(" ")')
+  | join(" ")
+  | gsub("[\u0000-\u001f\u007f-\u009f]"; "")')
 
 # ── Context window usage ─────────────────────────────────────────────────────
 # Use the full model window. Claude's percentage can track auto-compaction.
@@ -30,14 +33,14 @@ IFS='|' read -r ctx_size ctx_used < <(printf '%s\n' "$input" | jq -r '
       ((.context_window_size | numbers | select(. > 0)) // ""),
       ((.current_usage | objects
         | [.input_tokens, .cache_creation_input_tokens, .cache_read_input_tokens]
-        | map(numbers) | add | select(. > 0)) // "")
+        | map(numbers) | add | select(. >= 0)) // "")
     ]
   | join("|")')
 
 # Compact token count: 84321 -> "84k", 1000000 -> "1M", 1500000 -> "1.5M"
 fmt_tokens() {
-  awk -v n="$1" 'BEGIN {
-    if (n >= 1000000) { s = sprintf("%.1f", n / 1000000); sub(/\.0$/, "", s); print s "M" }
+  LC_NUMERIC=C awk -v n="$1" 'BEGIN {
+    if (n >= 1000000) { s = sprintf("%.1f", int(n / 100000 + 0.5) / 10); sub(/\.0$/, "", s); print s "M" }
     else if (n >= 1000) printf "%dk\n", n / 1000
     else printf "%d\n", n
   }'
@@ -46,7 +49,7 @@ fmt_tokens() {
 ctx_str=""
 if [ -n "$ctx_used" ] && [ -n "$ctx_size" ]; then
   ctx_pct=$(( (ctx_used * 100 + ctx_size / 2) / ctx_size ))
-  ctx_str="ctx:$(fmt_tokens "$ctx_used")/$(fmt_tokens "$ctx_size") (${ctx_pct}%)"
+  ctx_str="ctx:${ctx_pct}%"
 elif [ -n "$ctx_size" ]; then
   ctx_str="ctx:$(fmt_tokens "$ctx_size") window"
 elif [ -n "$ctx_used" ]; then
@@ -54,12 +57,17 @@ elif [ -n "$ctx_used" ]; then
 fi
 
 # ── 5-hour rate limit ────────────────────────────────────────────────────────
-five_pct=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
-five_resets_at=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
+IFS='|' read -r five_pct five_resets_at < <(printf '%s\n' "$input" | jq -r '
+  .rate_limits.five_hour
+  | [
+      ((.used_percentage | numbers | round | [0, ., 100] | sort | .[1]) // ""),
+      ((.resets_at | numbers | floor) // "")
+    ]
+  | join("|")')
 
 # Convert reset timestamp to a human-readable countdown (e.g. "3h12m")
 five_reset_str=""
-if [ -n "$five_resets_at" ]; then
+if [ -n "$five_pct" ] && [ -n "$five_resets_at" ]; then
   now=$(date +%s)
   remaining=$(( five_resets_at - now ))
   if [ "$remaining" -gt 0 ]; then
@@ -128,7 +136,7 @@ parts=()
 [ -n "$model" ] && parts+=("$model")
 [ -n "$ctx_str" ] && parts+=("$ctx_str")
 if [ -n "$five_pct" ]; then
-  parts+=("5h:$(printf '%.0f' "$five_pct")%")
+  parts+=("5h:${five_pct}%")
   [ -n "$five_reset_str" ] && parts+=("$five_reset_str")
 fi
 
@@ -137,4 +145,6 @@ for part in "${parts[@]}"; do
   [ -n "$result" ] && result="${result}${sep}${part}" || result="$part"
 done
 printf '%s' "$result"
-[ -n "$plugins_line" ] && printf '\n%s' "$plugins_line"
+if [ -n "$plugins_line" ]; then
+  printf '\n%s' "$plugins_line"
+fi

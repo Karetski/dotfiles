@@ -17,7 +17,13 @@ make install              # apply all roles; prompts to clean stale backups
 make plan                 # dry run — show what would change
 make install-tag TAG=git  # apply a single role by name
 make install-confirm      # prompt [y/N] before every role and brew package
+make check-assistant-config  # check Claude and Codex for drift
 ```
+
+The installer runs the Claude and Codex check before applying either role.
+It verifies the configured reasoning effort, alternate-screen preference,
+sandbox defaults, hook registrations, and status lines in the repo.
+`make plan` runs the same check when `jq` is available.
 
 ## Per-machine config
 

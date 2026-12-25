@@ -60,6 +60,7 @@ export CONFIRM_MODE
 _TOTAL=${#ROLES[@]}
 _INDEX=0
 _PREV_GROUP=""
+_ASSISTANT_CONFIG_CHECKED=0
 
 # Check whether an optional role was already set up on this machine,
 # so we can skip the interactive prompt and just note it.
@@ -116,6 +117,14 @@ for role in "${ROLES[@]}"; do
     elif ! _optional_selected "$role" "role" "$role"; then
       continue
     fi
+  fi
+  if [[ "$role" == claude || "$role" == codex ]] && [ "$_ASSISTANT_CONFIG_CHECKED" = 0 ]; then
+    if [ "$DRY_RUN" = "1" ] && ! command -v jq > /dev/null 2>&1; then
+      _log_dry "Claude and Codex config check" "requires jq"
+    else
+      bash "$DOTFILES_DIR/lib/check-assistant-config.sh"
+    fi
+    _ASSISTANT_CONFIG_CHECKED=1
   fi
   # shellcheck source=/dev/null
   . "$DOTFILES_DIR/$role/install.sh"

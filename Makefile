@@ -1,4 +1,4 @@
-.PHONY: install plan install-tag install-confirm
+.PHONY: install plan install-tag install-confirm check-assistant-config
 
 install:
 	./install.sh
@@ -11,3 +11,6 @@ install-tag:
 
 install-confirm:
 	CONFIRM_MODE=1 ./install.sh
+
+check-assistant-config:
+	bash lib/check-assistant-config.sh
