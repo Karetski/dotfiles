@@ -13,7 +13,7 @@ Checks for `claude` in PATH and installs via the official install script if miss
 - **Attribution** — disabled for commits and PRs (empty strings) and `sessionUrl: false` — prevents Co-Authored-By trailers, "Generated with Claude Code" lines, and session links at the settings level.
 - **TUI** — `"tui": "default"` plus `env.CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1`, which forces the classic renderer even if fullscreen gets toggled on or auto-enabled.
 - **Sandbox** — enabled.
-- **Effort level** — `modelSettings["claude-opus-5-5"].effortLevel = "high"`. Claude Code ignores a top-level user `effortLevel` for newer models (Opus 5.5+), so effort must be set per model; add an entry when the default model changes.
+- **Model and effort** — The `opus` alias tracks the latest Opus. Claude Code ignores the top-level user `effortLevel` for Opus 5.5 and later. Set `modelSettings["claude-opus-5-6"].effortLevel` to `"high"` for Opus 5.6 and add an entry when the alias changes.
 - **Hooks** — wires the scripts below into `PreToolUse` and `PostToolUse`.
 
 ## `~/.claude/CLAUDE.md`
@@ -44,11 +44,11 @@ Installs the following plugins from `claude-plugins-official` at user scope:
 | Segment | Source | Example |
 |---------|--------|---------|
 | Directory | `workspace.current_dir` (parent/basename) | `Developer/dotfiles` |
-| Model | `model.display_name` (shortened) and session `effort.level` when available | `Opus 5.5 high` |
+| Model | `model.display_name` (shortened) and session `effort.level` when available | `Opus 5.6 high` |
 | Context | Current input and cache tokens divided by the full context window | `ctx:8%` |
 | Rate limit | `rate_limits.five_hour` usage and reset time | `5h:44% · 3h27m` |
 | Plugins (2nd line) | `~/.claude/plugins/installed_plugins.json` + merged `enabledPlugins` | `code-simplifier` |
 
-Segments are joined with ` · `, as in `Developer/dotfiles · Opus 5.5 high · ctx:8% · 5h:44% · 3h27m`.
+Segments are joined with ` · `, as in `Developer/dotfiles · Opus 5.6 high · ctx:8% · 5h:44% · 3h27m`.
 
 The plugins line is only emitted when installed plugins apply to the current `cwd` (user-scoped plugins always; project-scoped plugins only when `cwd` is under their `projectPath`). Only enabled plugins are listed, with effective state resolved in the order `.claude/settings.local.json` → `.claude/settings.json` → `~/.claude/settings.json`, matching Claude Code's own rule that a plugin counts as enabled only when `enabledPlugins[id]` is literal `true` (or a non-empty array of skill names) — everything else, including an absent key, is treated as disabled.

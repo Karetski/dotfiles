@@ -60,6 +60,9 @@
     "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1"
   },
   "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    },
     "claude-opus-5-5": {
       "effortLevel": "high"
     }

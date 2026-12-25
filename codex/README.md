@@ -4,9 +4,9 @@ Manages user-level settings for an existing Codex CLI installation. Apply with `
 
 ## Settings
 
-- `gpt-6.2-sol` with high reasoning effort and low verbosity.
+- `gpt-6.3-astra` with high reasoning effort and low verbosity.
 - Workspace sandbox with on-request approvals routed through Auto-review.
-- Inline terminal UI with a compact footer, for example `Developer/dotfiles · GPT-6.2-Sol high · ctx:3% · 5h:9% · 3h27m`. The context percentage uses the full model window. `5h` shows the percentage of the five-hour limit used, followed by the countdown when a reset time is available.
+- Inline terminal UI with a compact footer, for example `Developer/dotfiles · GPT-6.3-Astra high · ctx:3% · 5h:9% · 3h27m`. The context percentage uses the full model window. `5h` shows the percentage of the five-hour limit used, followed by the countdown when a reset time is available.
 - Global `AGENTS.md` with the no-attribution and no-worktree rules and guidance on when to ask for a decision.
 
 The installer updates the managed keys in `config.toml` and adds its entries to `hooks.json`. Existing project trust, hook approvals, and the Rex session hook are preserved. Settings changes retain a private `.bak` copy.
