@@ -45,10 +45,10 @@ Installs the following plugins from `claude-plugins-official` at user scope:
 |---------|--------|---------|
 | Directory | `workspace.current_dir` (parent/basename) | `Developer/dotfiles` |
 | Model | `model.display_name` (shortened) and session `effort.level` when available | `Opus 5.6 high` |
-| Context | Current input and cache tokens divided by the full context window | `ctx:8%` |
+| Context | Current input and cache tokens, full context window, and percentage used | `ctx:14k/475k (3%)` |
 | Rate limit | `rate_limits.five_hour` usage and reset time | `5h:44% · 3h27m` |
 | Plugins (2nd line) | `~/.claude/plugins/installed_plugins.json` + merged `enabledPlugins` | `code-simplifier` |
 
-Segments are joined with ` · `, as in `Developer/dotfiles · Opus 5.6 high · ctx:8% · 5h:44% · 3h27m`.
+Segments are joined with ` · `, as in `Developer/dotfiles · Opus 5.6 high · ctx:14k/475k (3%) · 5h:44% · 3h27m`.
 
 The plugins line is only emitted when installed plugins apply to the current `cwd` (user-scoped plugins always; project-scoped plugins only when `cwd` is under their `projectPath`). Only enabled plugins are listed, with effective state resolved in the order `.claude/settings.local.json` → `.claude/settings.json` → `~/.claude/settings.json`, matching Claude Code's own rule that a plugin counts as enabled only when `enabledPlugins[id]` is literal `true` (or a non-empty array of skill names) — everything else, including an absent key, is treated as disabled.

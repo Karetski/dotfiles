@@ -58,14 +58,14 @@ jq -ne \
   | true' > /dev/null
 
 check_statusline() {
-  local used="$1" pct="$2" reset="$3" expected="Sample high · $4"
+  local used="$1" window="$2" pct="$3" reset="$4" expected="Sample high · $5"
   local fixture claude_line codex_line
 
-  fixture=$(jq -nc --argjson used "$used" --argjson pct "$pct" --argjson reset "$reset" '
+  fixture=$(jq -nc --argjson used "$used" --argjson window "$window" --argjson pct "$pct" --argjson reset "$reset" '
     {
       claude: {
         model: {display_name: "Claude Sample"}, effort: {level: "high"},
-        context_window: {context_window_size: 100000, current_usage: {input_tokens: $used}},
+        context_window: {context_window_size: $window, current_usage: {input_tokens: $used}},
         rate_limits: {five_hour: {used_percentage: $pct, resets_at: $reset}}
       },
       codex: {
@@ -74,7 +74,7 @@ check_statusline() {
           _meta: {"com.openai/codex-statusline-state": {
             thread: {
               model: {display_name: "Sample", reasoning_level: "high"},
-              usage: {context: {context_window_size: 100000, used_tokens: $used}}
+              usage: {context: {context_window_size: $window, used_tokens: $used}}
             },
             account: {rate_limits: [{limit_id: "codex", primary_limit: {window_minutes: 10080, used_percent: 25},
               secondary_limit: {window_minutes: 300, used_percent: $pct, resets_at: $reset}}]}
@@ -94,10 +94,12 @@ check_statusline() {
   fi
 }
 
-check_statusline 0 37 1 'ctx:0% · 5h:37% · now'
-check_statusline 69999 89.49 null 'ctx:70% · 5h:89%'
-check_statusline 90000 89.5 null 'ctx:90% · 5h:90%'
-check_statusline 69000 105 1 'ctx:69% · 5h:100% · now'
-check_statusline null null null 'ctx:100k window'
+check_statusline 14000 475000 null null 'ctx:14k/475k (3%)'
+check_statusline 0 100000 37 1 'ctx:0/100k (0%) · 5h:37% · now'
+check_statusline 69999 100000 89.49 null 'ctx:69k/100k (70%) · 5h:89%'
+check_statusline 90000 100000 89.5 null 'ctx:90k/100k (90%) · 5h:90%'
+check_statusline 69000 100000 105 1 'ctx:69k/100k (69%) · 5h:100% · now'
+check_statusline null 100000 null null 'ctx:100k window'
+check_statusline 14000 null null null 'ctx:14k used'
 
 printf 'Claude and Codex managed settings and status lines are in sync.\n'

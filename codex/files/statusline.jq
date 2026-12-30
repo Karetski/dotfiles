@@ -17,7 +17,7 @@ def context_label:
   ((.context_window_size | numbers | select(. > 0)) // null) as $window
   | ((.used_tokens | numbers | select(. >= 0)) // null) as $used
   | if $used != null and $window != null then
-      "ctx:\(($used * 100 / $window) | round)%"
+      "ctx:\($used | compact_tokens)/\($window | compact_tokens) (\(($used * 100 / $window) | round)%)"
     elif $window != null then "ctx:\($window | compact_tokens) window"
     elif $used != null then "ctx:\($used | compact_tokens) used"
     else null end;

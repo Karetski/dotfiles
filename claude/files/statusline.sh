@@ -49,7 +49,7 @@ fmt_tokens() {
 ctx_str=""
 if [ -n "$ctx_used" ] && [ -n "$ctx_size" ]; then
   ctx_pct=$(( (ctx_used * 100 + ctx_size / 2) / ctx_size ))
-  ctx_str="ctx:${ctx_pct}%"
+  ctx_str="ctx:$(fmt_tokens "$ctx_used")/$(fmt_tokens "$ctx_size") (${ctx_pct}%)"
 elif [ -n "$ctx_size" ]; then
   ctx_str="ctx:$(fmt_tokens "$ctx_size") window"
 elif [ -n "$ctx_used" ]; then
