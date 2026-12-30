@@ -5,6 +5,7 @@
   "approval_policy": "on-request",
   "approvals_reviewer": "auto_review",
   "sandbox_mode": "workspace-write",
+  "features.omit_skill_descriptions": false,
   "features.tui_extensions_statusline": true,
   "mcp_servers.dotfiles_statusline.command": "jq",
   "tui.alternate_screen": "never",
