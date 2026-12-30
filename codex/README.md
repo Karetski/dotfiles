@@ -8,7 +8,7 @@ Manages user-level settings for an existing Codex CLI installation. Apply with `
 - Workspace sandbox with on-request approvals routed through Auto-review.
 - Inline terminal UI with a compact footer, for example `Developer/dotfiles · GPT-6.3-Astra high · ctx:14k/475k (3%) · 5h:9% · 3h27m`. The context percentage uses the full model window. `5h` shows the percentage of the five-hour limit used, followed by the countdown when a reset time is available.
 - Skill descriptions shown to the model, so it can choose a skill by what it does. Codex omits them by default.
-- Global `AGENTS.md` with the no-attribution and no-worktree rules and guidance on when to ask for a decision.
+- Global `AGENTS.md` with style and attribution rules, no worktrees, when to ask, and safety. Claude Code reads the same file through a link, so keep its wording free of terms that only one of them knows.
 
 The installer updates the managed keys in `config.toml` and adds its entries to `hooks.json`. Existing project trust, hook approvals, and the Rex session hook are preserved. Settings changes retain a private `.bak` copy.
 

@@ -18,7 +18,7 @@ Checks for `claude` in PATH and installs via the official install script if miss
 
 ## `~/.claude/CLAUDE.md`
 
-Global Claude Code instruction file with project-agnostic rules (e.g. a one-line style/no-attribution note; never use git worktrees unless explicitly asked; prefer `AskUserQuestion` for substantive decisions).
+A link to `~/.codex/AGENTS.md`, so that Claude Code and Codex share one file of global instructions. Edit it in [`codex/files/AGENTS.md`](../codex/files/AGENTS.md). It covers style and attribution, git worktrees, when to ask, and safety.
 
 ## Hooks
 

@@ -397,6 +397,24 @@ deploy_with_agentkit() {
   rm -rf "$stage"
 }
 
+# Make DEST a symlink to TARGET. A regular file in its place is kept as DEST.bak.
+deploy_link() {
+  local target="$1" dest="$2"
+  local display
+  display=$(_shorten "$dest")
+  if [ "$(readlink "$dest" 2>/dev/null || true)" = "$target" ]; then
+    _log_skip "$display" "no change"
+  elif [ "$DRY_RUN" = "1" ]; then
+    _log_dry "$display" "would link to $(_shorten "$target")"
+  else
+    if [ -f "$dest" ] && [ ! -L "$dest" ]; then
+      cp "$dest" "${dest}.bak"
+    fi
+    ln -sfn "$target" "$dest"
+    _log_ok "$display" "linked to $(_shorten "$target")"
+  fi
+}
+
 # Offer to remove a stale .bak file left by a previous deploy.
 # Called after deploy_file/deploy_template to clean up backups from prior runs.
 _sanitize_bak() {

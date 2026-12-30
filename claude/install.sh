@@ -12,8 +12,11 @@ else
   _log_skip "claude" "already installed"
 fi
 deploy_with_agentkit "$DOTFILES_DIR/claude/files/settings.json" "$HOME/.claude/settings.json" "0644"
-# Global instructions deployed as plain markdown (0644) — sourced by Claude on every session
-deploy_with_agentkit "$DOTFILES_DIR/claude/files/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "0644"
+# Claude and Codex share one file of global instructions. It lives where Codex reads it, and
+# is deployed here too because the codex role does nothing without the Codex CLI.
+ensure_dir "${CODEX_HOME:-$HOME/.codex}" "0700"
+deploy_with_agentkit "$DOTFILES_DIR/codex/files/AGENTS.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" "0644"
+deploy_link "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 # Deployed as executable (0755) — invoked by Claude Code's status line harness
 deploy_file "$DOTFILES_DIR/claude/files/statusline.sh" "$HOME/.claude/statusline.sh" "0755"
 ensure_dir "$HOME/.claude/hooks"
