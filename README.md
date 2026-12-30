@@ -95,6 +95,7 @@ Grouped in the order `install.sh` applies them.
 |------|--------------|
 | [`claude`](claude/README.md) | Claude Code settings, hooks, plugins, status line *(optional)* |
 | [`codex`](codex/README.md) | Codex CLI settings, terminal footer, hooks, and skills |
+| [`agentkit`](agentkit/README.md) | Skills, coding conduct and hook for Claude and Codex, from a separate checkout |
 | `docker-desktop` | Docker Desktop cask *(optional)* |
 
 ### system

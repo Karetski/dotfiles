@@ -23,7 +23,7 @@ install_codex_settings() {
   for hook in "$DOTFILES_DIR/claude/files/hooks/"*.sh "$codex_files/hooks/"*.sh; do
     deploy_file "$hook" "$codex_home/dotfiles-hooks/$(basename "$hook")" "0755"
   done
-  deploy_file "$codex_files/AGENTS.md" "$codex_home/AGENTS.md" "0644"
+  deploy_with_agentkit "$codex_files/AGENTS.md" "$codex_home/AGENTS.md" "0644"
   deploy_file "$codex_files/statusline.jq" "$codex_home/statusline.jq" "0644"
   ensure_dir "$codex_home/skills/code-review"
   deploy_file "$codex_files/skills/code-review/SKILL.md" "$codex_home/skills/code-review/SKILL.md" "0644"

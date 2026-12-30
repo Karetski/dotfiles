@@ -33,6 +33,7 @@ ROLES=(
   # dev tools
   claude
   codex
+  agentkit
   docker-desktop
 
   # system
@@ -81,7 +82,7 @@ _role_group() {
     xcode-select|homebrew)                                   echo "preflight"  ;;
     zsh|zsh-autocomplete)                                    echo "shell"      ;;
     bat|fzf|git|lazygit|jq|ripgrep|fd)                       echo "cli tools"  ;;
-    claude|codex|docker-desktop)                             echo "dev tools"  ;;
+    claude|codex|agentkit|docker-desktop)                             echo "dev tools"  ;;
     ghostty|rex|macos)                                       echo "system"     ;;
     nvm|bun|uv|rustup)                                       echo "toolchains" ;;
     neovim|vscode)                                           echo "editor"     ;;

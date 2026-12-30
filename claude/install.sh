@@ -11,9 +11,9 @@ if ! command -v claude > /dev/null 2>&1; then
 else
   _log_skip "claude" "already installed"
 fi
-deploy_file "$DOTFILES_DIR/claude/files/settings.json" "$HOME/.claude/settings.json" "0644"
+deploy_with_agentkit "$DOTFILES_DIR/claude/files/settings.json" "$HOME/.claude/settings.json" "0644"
 # Global instructions deployed as plain markdown (0644) — sourced by Claude on every session
-deploy_file "$DOTFILES_DIR/claude/files/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "0644"
+deploy_with_agentkit "$DOTFILES_DIR/claude/files/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "0644"
 # Deployed as executable (0755) — invoked by Claude Code's status line harness
 deploy_file "$DOTFILES_DIR/claude/files/statusline.sh" "$HOME/.claude/statusline.sh" "0755"
 ensure_dir "$HOME/.claude/hooks"

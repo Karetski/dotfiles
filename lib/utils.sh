@@ -379,6 +379,24 @@ deploy_file() {
   _deploy "$1" "$2" "${3:-0644}"
 }
 
+# Deploy a file together with what agentkit adds to it, so that this repo and
+# agentkit's installer agree on its content and neither undoes the other. Without
+# an agentkit checkout, or outside $HOME, the file is deployed as it is.
+deploy_with_agentkit() {
+  local src="$1" dest="$2" mode="${3:-0644}"
+  local name="${dest#"$HOME"/}" stage
+  if [ ! -f "$AGENTKIT_DIR/install.py" ] || [ "$name" = "$dest" ]; then
+    _deploy "$src" "$dest" "$mode"
+    return
+  fi
+  stage=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-agentkit.XXXXXXXX")
+  mkdir -p "$stage/$(dirname "$name")"
+  cp "$src" "$stage/$name"
+  python3 "$AGENTKIT_DIR/install.py" --home "$stage" > /dev/null
+  _deploy "$stage/$name" "$dest" "$mode"
+  rm -rf "$stage"
+}
+
 # Offer to remove a stale .bak file left by a previous deploy.
 # Called after deploy_file/deploy_template to clean up backups from prior runs.
 _sanitize_bak() {
